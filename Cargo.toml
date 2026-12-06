@@ -1,0 +1,20 @@
+[workspace]
+resolver = "3"
+members = ["crates/mixbar-core", "crates/mixbar-cli", "crates/mixbar-ffi"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+
+[workspace.dependencies]
+mixbar-core = { path = "crates/mixbar-core" }
+anyhow = "1"
+log = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4

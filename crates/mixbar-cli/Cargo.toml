@@ -1,0 +1,20 @@
+[package]
+name = "mixbar-cli"
+description = "Command-line control for Mixbar"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "mixbar"
+path = "src/main.rs"
+
+[dependencies]
+mixbar-core.workspace = true
+anyhow.workspace = true
+log.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+clap = { version = "4.5", features = ["derive", "env", "wrap_help"] }
+ctrlc = "3.4"
+env_logger = { version = "0.11", default-features = false, features = ["auto-color", "humantime"] }

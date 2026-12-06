@@ -1,0 +1,102 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "mixbar",
+  "title": "Mixbar",
+  "description": "Per-app volume, output devices, auto-pause and recording for Mixbar",
+  "icon": "icon.png",
+  "author": "mixbar",
+  "categories": [
+    "Media",
+    "System"
+  ],
+  "license": "MIT",
+  "platforms": [
+    "macOS"
+  ],
+  "commands": [
+    {
+      "name": "app-volumes",
+      "title": "App Volumes",
+      "subtitle": "Mixbar",
+      "description": "See which apps are playing and change their volume, mute or balance.",
+      "mode": "view"
+    },
+    {
+      "name": "output-device",
+      "title": "Switch Output Device",
+      "subtitle": "Mixbar",
+      "description": "Pick the output device and set its volume.",
+      "mode": "view"
+    },
+    {
+      "name": "set-app-volume",
+      "title": "Set App Volume",
+      "subtitle": "Mixbar",
+      "description": "Set an app's volume: 0-200, +N or -N, mute, unmute, toggle or reset.",
+      "mode": "no-view",
+      "arguments": [
+        {
+          "name": "app",
+          "placeholder": "App",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "volume",
+          "placeholder": "50, +10, mute",
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "toggle-mute-frontmost",
+      "title": "Toggle Mute for Frontmost App",
+      "subtitle": "Mixbar",
+      "description": "Mute or unmute the app you were just using.",
+      "mode": "no-view"
+    },
+    {
+      "name": "toggle-auto-pause",
+      "title": "Toggle Auto-Pause Music",
+      "subtitle": "Mixbar",
+      "description": "Pause your music player automatically while other apps play audio.",
+      "mode": "no-view"
+    },
+    {
+      "name": "toggle-recording",
+      "title": "Toggle System Audio Recording",
+      "subtitle": "Mixbar",
+      "description": "Start or stop recording everything you hear to a WAV file on your Desktop.",
+      "mode": "no-view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "socketPath",
+      "title": "Socket Path",
+      "description": "Mixbar engine socket. Leave empty for ~/Library/Application Support/Mixbar/mixbar.sock.",
+      "type": "textfield",
+      "required": false,
+      "default": ""
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^2.15.1",
+    "@raycast/utils": "^2.3.3"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2",
+    "typescript": "^6.0.3"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint"
+  }
+}
